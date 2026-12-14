@@ -5,12 +5,12 @@ Modal using only HTML, CSS, and JS
 
 ``` html
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
-  <title>Modal Simples</title>
+  <title>Simple Modal</title>
   <style>
-    /* Estilização da caixa do modal */
+    /* Modal box styling */
     dialog {
       border: none;
       border-radius: 8px;
@@ -20,12 +20,12 @@ Modal using only HTML, CSS, and JS
       font-family: system-ui, sans-serif;
     }
 
-    /* Fundo escurecido atrás do modal */
+    /* Darkened background behind the modal */
     dialog::backdrop {
       background: rgba(0, 0, 0, 0.5);
     }
 
-    .modal-acoes {
+    .modal-actions {
       margin-top: 20px;
       text-align: right;
     }
@@ -46,41 +46,45 @@ Modal using only HTML, CSS, and JS
 </head>
 <body>
 
-  <!-- Botão de exemplo para disparar o modal -->
-  <button id="abrirModal">Ver meu trabalho</button>
+  <!-- Example button to trigger the modal -->
+  <button id="openModalBtn">View my work</button>
 
-  <!-- Estrutura do Modal -->
-  <dialog id="meuModal">
+  <!-- Modal Structure -->
+  <dialog id="workModal">
     <p>
       Meet my work 👉 
       <a href="https://crud-bmvc.com" target="_blank" rel="noopener noreferrer">
         https://crud-bmvc.com
       </a>
     </p>
-    <div class="modal-acoes">
-      <button id="fecharModal">Fechar</button>
+    <div class="modal-actions">
+      <button id="closeModalBtn">Close</button>
     </div>
   </dialog>
 
   <script>
-    const modal = document.getElementById('meuModal');
-    const btnAbrir = document.getElementById('abrirModal');
-    const btnFechar = document.getElementById('fecharModal');
+    const workModal = document.getElementById('workModal');
+    const openModalBtn = document.getElementById('openModalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
 
-    // Abre o modal (substitui o alert())
-    btnAbrir.addEventListener('click', () => {
-      modal.showModal();
-    });
+    function openModal() {
+      workModal.showModal();
+    }
 
-    // Fecha o modal ao clicar no botão
-    btnFechar.addEventListener('click', () => {
-      modal.close();
-    });
+    function closeModal() {
+      workModal.close();
+    }
 
-    // Opcional: fecha ao clicar fora da caixa do modal
-    modal.addEventListener('click', (event) => {
-      if (event.target === modal) {
-        modal.close();
+    // Opens the modal (replaces alert())
+    openModalBtn.addEventListener('click', openModal);
+
+    // Closes the modal when clicking the button
+    closeModalBtn.addEventListener('click', closeModal);
+
+    // Optional: closes when clicking outside the modal box
+    workModal.addEventListener('click', (event) => {
+      if (event.target === workModal) {
+        closeModal();
       }
     });
   </script>
