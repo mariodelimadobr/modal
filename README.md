@@ -8,9 +8,8 @@ Modal using only HTML, CSS, and JS
 <html lang="en-US">
 <head>
   <meta charset="UTF-8">
-  <title>Simple Modal</title>
+  <title>Reusable Custom Alert Modal</title>
   <style>
-    /* Modal box styling */
     dialog {
       border: none;
       border-radius: 8px;
@@ -20,9 +19,13 @@ Modal using only HTML, CSS, and JS
       font-family: system-ui, sans-serif;
     }
 
-    /* Darkened background behind the modal */
     dialog::backdrop {
       background: rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-content {
+      margin: 0;
+      line-height: 1.5;
     }
 
     .modal-actions {
@@ -46,16 +49,16 @@ Modal using only HTML, CSS, and JS
 </head>
 <body>
 
-  <!-- Example button to trigger the modal -->
-  <button id="openModalBtn">View my work</button>
+  <!-- Example buttons triggering different alerts -->
+  <button id="btnWork">View My Work</button>
+  <button id="btnDocs">Read Docs</button>
+  <button id="btnPlain">Plain Message</button>
 
-  <!-- Modal Structure -->
-  <dialog id="workModal">
-    <p>
-      Meet my work 👉 
-      <a href="https://crud-bmvc.com" target="_blank" rel="noopener noreferrer">
-        https://crud-bmvc.com
-      </a>
+  <!-- Single Reusable Modal Structure -->
+  <dialog id="customAlertModal">
+    <p class="modal-content">
+      <span id="modalMessage"></span>
+      <a id="modalLink" target="_blank" rel="noopener noreferrer"></a>
     </p>
     <div class="modal-actions">
       <button id="closeModalBtn">Close</button>
@@ -63,29 +66,56 @@ Modal using only HTML, CSS, and JS
   </dialog>
 
   <script>
-    const workModal = document.getElementById('workModal');
-    const openModalBtn = document.getElementById('openModalBtn');
+    const customAlertModal = document.getElementById('customAlertModal');
+    const modalMessage = document.getElementById('modalMessage');
+    const modalLink = document.getElementById('modalLink');
     const closeModalBtn = document.getElementById('closeModalBtn');
 
-    function openModal() {
-      workModal.showModal();
-    }
+    /**
+     * Displays a reusable modal alert with an optional clickable link.
+     * @param {string} message - The main text message.
+     * @param {string} [url] - Optional URL to open in a new tab.
+     * @param {string} [linkText] - Optional custom label for the link (defaults to the URL).
+     */
+    function showCustomAlert(message, url = '', linkText = '') {
+      modalMessage.textContent = url ? `${message} ` : message;
 
-    function closeModal() {
-      workModal.close();
-    }
-
-    // Opens the modal (replaces alert())
-    openModalBtn.addEventListener('click', openModal);
-
-    // Closes the modal when clicking the button
-    closeModalBtn.addEventListener('click', closeModal);
-
-    // Optional: closes when clicking outside the modal box
-    workModal.addEventListener('click', (event) => {
-      if (event.target === workModal) {
-        closeModal();
+      if (url) {
+        modalLink.href = url;
+        modalLink.textContent = linkText || url;
+        modalLink.style.display = 'inline';
+      } else {
+        modalLink.removeAttribute('href');
+        modalLink.textContent = '';
+        modalLink.style.display = 'none';
       }
+
+      customAlertModal.showModal();
+    }
+
+    function closeCustomAlert() {
+      customAlertModal.close();
+    }
+
+    // Modal closing events
+    closeModalBtn.addEventListener('click', closeCustomAlert);
+    customAlertModal.addEventListener('click', (event) => {
+      if (event.target === customAlertModal) {
+        closeCustomAlert();
+      }
+    });
+
+    // Usage examples
+    document.getElementById('btnWork').addEventListener('click', () => {
+      showCustomAlert('Meet my work 👉', 'https://crud-bmvc.com');
+    });
+
+    document.getElementById('btnDocs').addEventListener('click', () => {
+      showCustomAlert('Check out the', 'https://developer.mozilla.org', 'MDN Web Docs');
+    });
+
+    document.getElementById('btnPlain').addEventListener('click', () => {
+      showCustomAlert('Operation completed successfully!');
     });
   </script>
 
